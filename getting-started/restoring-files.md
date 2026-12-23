@@ -78,6 +78,33 @@ From canary 2.4.1.103, the files can also be downloaded in the browser instead o
 
 This is useful when the browser runs on another machine than the Duplicati server. Use it for a few files, as the restored data needs space on the server twice: once for the files and once for the packed file. The option can be turned off for a server with `--webservice-disable-restore-download`.
 
+### Restoring to a storage destination
+
+From canary X.X.X.X, the files can also be restored to a storage destination, such as an SFTP server, an S3 bucket or a cloud drive, without keeping a copy of all of them on the machine first. Choose "Storage destination" as the restore location and pick the type of storage. Fill in the connection details, click "Test now", and then click "Use remote destination". If the folder does not exist, the test offers to create it.
+
+<figure><picture><source srcset="../.gitbook/assets/ngclient-restore-storage-dark.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/ngclient-restore-storage-light.png" alt=""></picture><figcaption><p>Restoring files to a storage destination</p></figcaption></figure>
+
+The supported destinations are SFTP (SSH), SMB, WebDAV (including Nextcloud and ownCloud), S3, IDrive e2, Box, Dropbox, Google Drive, and the Microsoft Graph based destinations (OneDrive, SharePoint, Microsoft Group).
+
+{% hint style="warning" %}
+The files are uploaded as they are in the backup source, without the encryption of the backup. Anyone who can read the folder can read the files.
+{% endhint %}
+
+A storage destination works differently from a local folder:
+
+* Each file is put together in the temporary folder and uploaded once its content is checked. The temporary folder needs space for the files that are being restored at the moment. Several files are restored at the same time, so this can be a few times the size of the largest file.
+* The upload speed limit of the backup, `--throttle-upload`, is not used for the restored files.
+* Symbolic links, permissions and Windows alternate data streams are not restored. If the backup has any that would be restored, a warning tells how many.
+* The modification time is only sent to WebDAV servers, and it is only kept if the server supports it. On other destinations the files get the time they were uploaded.
+* A file that already exists is downloaded first, to check if it is the same as the one in the backup. With "Overwrite", this is only done if the size is the same. Choose "Keep existing files and restore only the missing ones" to leave existing files alone and avoid this.
+* The folder that holds the backup itself cannot be used. Choose another folder.
+
+To put the files of a [remote source](../detailed-descriptions/configuration-and-management/remote-sources.md) back where they came from, enter the same connection details as for the source. Choosing "Original location" does not do this.
+
+#### Calendars and address books
+
+The `.ics` and `.vcf` files from a backup of a CalDAV or CardDAV server can be restored to a calendar or address book with the WebDAV destination. Create an empty calendar in your calendar program and restore to its address. To restore to the calendar that was backed up, choose "Overwrite". With the choice to save different versions, an event that was changed since the backup is not restored, because the server does not accept a second event with the same ID. Events that were added after the backup are kept.
+
 ### Other restore options
 
 From canary 2.4.2.100 (2026-12-12), a restore to the original location does not write through a symbolic link or junction that is in the place of a folder or file in the backup. The affected files are reported as not restored, so a link that was put there after the backup cannot send the restored files to another place. If a folder was moved and a link was left in its place, or the backup was made with `--symlink-policy=follow`, add the advanced option `--allow-restore-through-symlinks` to write through such links.

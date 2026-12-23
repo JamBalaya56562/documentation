@@ -156,6 +156,15 @@ To restore to a different location than the original, such as to a staging folde
 
 If you are sure you want to restore the files, and potentially lose existing files, use the option `--overwrite`.
 
+From canary X.X.X.X, the files can be restored to a [storage destination](../getting-started/restoring-files.md#restoring-to-a-storage-destination) by using `@` and a destination url as the restore path:
+
+```
+duplicati-cli restore <remote url> "*" <options>
+  "--restore-path=@ssh://<hostname>/<folder>?auth-username=<username>&auth-password=<password>"
+```
+
+The folder is created if it does not exist. A failed upload is tried again as set with `--number-of-retries` and `--retry-delay`. The timeout options are used as well, but all other settings of the storage destination, such as the login, must be in the url. Options such as `--auth-username` are only for the destination of the backup. This cannot be combined with `--restore-legacy`.
+
 The restore command will restore from the latest version of the backup, but other versions can be selected with the `--version=<version>`. As with backups, the `--include` and `--exclude` options can be used to filter down the desired files to restore.
 
 From canary 2.4.1.100 and stable 2.4.1.1, a restore that could not restore some of the files exits with code 3, in the same way as a backup that finished with errors. Earlier versions exited with code 0. A block that cannot be read from its volume only fails the files that use it, and the other files are restored.

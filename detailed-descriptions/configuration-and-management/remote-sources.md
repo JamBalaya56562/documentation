@@ -36,7 +36,7 @@ On the commandline, a remote source is given as a source path in the format `@<m
 duplicati-cli backup <destination url> "@/remote/server1|ssh://server1/data?auth-username=..." /home/user/documents
 ```
 
-The mount point is a rooted path (such as `/remote/server1` or `C:\remote\server1`) that decides where the remote files appear in the backup. The files from the example above are stored as `/remote/server1/...`, and that is also the path you will see when [restoring](../../getting-started/restoring-files.md). The url is a regular destination url, including any options it needs.
+The mount point is a rooted path (such as `/remote/server1` or `C:\remote\server1`) that decides where the remote files appear in the backup. The files from the example above are stored as `/remote/server1/...`, and that is also the path you will see when [restoring](../../getting-started/restoring-files.md). To restore the files to the remote location, [restore to a storage destination](../../getting-started/restoring-files.md#restoring-to-a-storage-destination). The url is a regular destination url, including any options it needs.
 
 The [SourceTool](../../duplicati-programs/command-line-interface-cli-1/sourcetool.md) can be used to check a remote source url before using it in a backup.
 
